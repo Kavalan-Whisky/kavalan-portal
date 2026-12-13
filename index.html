@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavalan-Whisky 網站總覽 | 88 個網站門戶</title>
+<meta name="description" content="Kavalan-Whisky 全部 88 個 GitHub Pages 網站總覽：遊戲、台灣資料、工具、生活、學習、創作、美食旅遊與趣味網站搜尋與收藏。">
+<style>
+:root{--bg:#101827;--card:#1b2740;--card2:#141f36;--ink:#edf2fb;--mut:#9db1cf;--acc:#f5b942;--line:#2e4066}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:linear-gradient(180deg,#0a0f1c,var(--bg) 360px);color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 44px}
+header{text-align:center;padding:22px 0 6px}h1{margin:0;font-size:clamp(27px,6vw,44px)}
+.sub{color:var(--mut);line-height:1.7;margin:10px auto 0;max-width:700px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 22px;text-align:center;min-width:120px}
+.stat b{display:block;font-size:28px;color:var(--acc)}.stat span{color:var(--mut);font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#search{flex:1 1 240px;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px 16px;font-size:17px}
+button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:16px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+#randomBtn{background:var(--acc);color:#3a2402;font-weight:800;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{border-radius:999px;padding:8px 16px;font-size:15px}
+.chip.on{background:var(--acc);color:#3a2402;font-weight:700;border-color:var(--acc)}
+#resultCount{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:8px}
+.site{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px;transition:transform .15s,border-color .15s}
+.site:hover{transform:translateY(-3px);border-color:var(--acc)}
+.site a.main{color:inherit;text-decoration:none;display:block}
+.emoji{font-size:38px;line-height:1}
+.site h3{margin:10px 0 4px;font-size:19px;padding-right:34px}
+.repo{color:var(--acc);font-size:13px;font-family:ui-monospace,monospace;word-break:break-all}
+.desc{color:var(--mut);line-height:1.6;margin:8px 0 10px;font-size:15px}
+.catTag{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px;color:var(--mut)}
+.newBadge{display:inline-block;background:#14532d;color:#86efac;border:1px solid #22c55e;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.star{position:absolute;top:10px;right:10px;background:none;border:none;font-size:24px;padding:6px;line-height:1;color:#5b6f92}
+.star.on{color:var(--acc)}
+.empty{text-align:center;color:var(--mut);padding:48px 16px;line-height:1.8}
+footer{color:var(--mut);font-size:13px;line-height:1.9;text-align:center;margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🥃 Kavalan-Whisky 網站總覽</h1>
+<p class="sub">一個人、一堆網站。從飛行模擬、台灣資料地圖到小遊戲與生活工具——全部 88 個網站都在這裡，搜尋、分類、收藏，隨機逛逛也行。</p>
+<div class="stats">
+<div class="stat"><b id="stTotal">88</b><span>網站總數</span></div>
+<div class="stat"><b id="stCats">–</b><span>分類數</span></div>
+<div class="stat"><b id="stNew">62</b><span>新上線</span></div>
+<div class="stat"><b id="stFav">0</b><span>我的收藏 ⭐</span></div>
+</div>
+</header>
+
+<div class="toolbar">
+<input id="search" type="search" placeholder="🔍 搜尋網站名稱、repo 或關鍵字…" aria-label="搜尋網站">
+<button id="randomBtn" type="button">🎲 隨機逛逛</button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="分類篩選"></div>
+<p id="resultCount"></p>
+<main class="grid" id="grid"></main>
+<div class="empty" id="empty" hidden>😢 找不到符合的網站，換個關鍵字或分類試試。</div>
+
+<footer>
+<p>本門戶彙整 Kavalan-Whisky 於 GitHub Pages 的公開網站（<a href="https://github.com/Kavalan-Whisky" target="_blank" rel="noopener">GitHub 帳號</a>），各網站內容與免責聲明以該站頁面為準；收藏僅儲存在你的瀏覽器（localStorage），不會上傳。</p>
+<p>非營利個人專案，僅供教育與娛樂用途。</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+// [repo, 中文標題, emoji, 分類, 一句話描述]；前 26 個為既有網站，其後 62 個為新上線
+var RAW=[
+["flight","飛行模擬","✈️","遊戲","MSFS 風格瀏覽器飛行模擬，選機起飛環遊虛構世界"],
+["whisky-map","威士忌地圖","🥃","美食旅遊","全球 420 間酒廠與裝瓶商互動地圖"],
+["5000","God Mode 儀表板","🛠️","工具","錄影、掃碼、番茄鐘等 18 合一萬能儀表板"],
+["Law","法條查詢","⚖️","工具","台灣 10 部法規 2,971 條本機快速查詢"],
+["MERIDIAN","製錶品牌","⌚","創作","虛構獨立瑞士製錶品牌官方網站"],
+["darts","射飛鏢","🎯","遊戲","防呆版與沒防呆版雙模式飛鏢遊戲"],
+["gacha","金光祈願抽卡","✨","遊戲","原神風格抽卡模擬，流星與圖鑑收集"],
+["stock-calculator","股票計算機","📈","工具","這筆錢可以買多少股？台股試算"],
+["stocks","股市資訊","💹","台灣資料","台股與國際指數即時看板"],
+["tw-earthquake","地震地圖","🌍","台灣資料","台灣即時地震地圖與震度估計"],
+["youbike-nearby","YouBike","🚲","生活","全台 YouBike 即時站點與車輛數"],
+["tw-aqi","空氣品質","🌫️","台灣資料","全台 AQI 空氣品質地圖"],
+["twd-fx","匯率旅遊","💱","美食旅遊","匯率換算與旅遊預算規劃"],
+["train-countdown","火車倒數","🚆","生活","火車時刻表與發車倒數"],
+["image-toolbox","圖片工具箱","🖼️","工具","本機圖片壓縮、裁切與轉檔"],
+["pdf-tools","PDF 工具","📄","工具","PDF 合併、分割、旋轉，本機處理"],
+["password-qr","密碼 QR","🔐","工具","安全密碼與 Wi-Fi QR 產生器"],
+["tw-rain","雨量雷達","🌧️","台灣資料","全台即時雨量觀測地圖"],
+["typhoon-sim","颱風模擬","🌀","台灣資料","颱風路徑模擬與教學"],
+["island-ferry","離島船班","⛴️","美食旅遊","離島船班時刻與即時海象"],
+["baiyue-weather","百岳天氣","⛰️","美食旅遊","台灣百岳天氣、日出與雲海估計"],
+["surf-tide","潮汐衝浪","🏄","美食旅遊","12 個浪點即時浪況與潮汐"],
+["birding-map","賞鳥地圖","🦉","美食旅遊","賞鳥熱點、鳥種圖鑑與清單"],
+["flower-season","花季追蹤","🌸","美食旅遊","17 種花、全年花曆與賞花景點"],
+["night-market","夜市美食","🍢","美食旅遊","18 座夜市、81 樣必吃美食地圖"],
+["bubble-tea-cal","手搖飲熱量","🧋","美食旅遊","手搖飲熱量與運動消耗換算"],
+["tw-terrain-3d","台灣 3D 地形","🏔️","台灣資料","立體呈現台灣山脈與地形起伏"],
+["tw-admin-history","行政區演變史","🗺️","學習","台灣行政區劃從清領到今日的演變"],
+["tw-temples","廟宇大全","⛩️","台灣資料","全台知名廟宇介紹與地圖"],
+["tw-heritage","古蹟地圖","🏯","台灣資料","國定與縣市定古蹟探索地圖"],
+["tw-old-streets","老街眷村","🏘️","美食旅遊","老街與眷村散步指南"],
+["tw-lighthouses","燈塔大全","🗼","台灣資料","台灣燈塔圖鑑與位置"],
+["tw-hot-springs","溫泉地圖","♨️","美食旅遊","全台溫泉區與泉質介紹"],
+["tw-waterfalls","瀑布大全","💦","美食旅遊","台灣知名瀑布圖鑑與步道"],
+["tw-islands-guide","離島全攻略","🏝️","美食旅遊","澎湖、金門、馬祖等離島攻略"],
+["tw-place-names","地名由來","📍","學習","台灣地名背後的歷史故事"],
+["tw-monopoly","台灣大富翁","🎲","遊戲","環島買地蓋房的大富翁遊戲"],
+["three-kingdoms","三國志","⚔️","遊戲","三國群雄逐鹿的策略遊戲"],
+["tower-defense-tw","塔防守護台灣","🏰","遊戲","建造防禦塔守護台灣的塔防遊戲"],
+["platformer-maker","平台跳躍","🕹️","遊戲","自製關卡的平台跳躍遊戲"],
+["taiko-rhythm","節奏太鼓","🥁","遊戲","跟著節奏敲太鼓的音樂遊戲"],
+["tw-mahjong","台灣麻將","🀄","遊戲","16 張台灣麻將對戰"],
+["big-two","大老二","🃏","遊戲","經典撲克牌遊戲大老二"],
+["text-rpg","文字冒險 RPG","📖","遊戲","選擇決定命運的文字冒險"],
+["city-builder","城市建造","🏙️","遊戲","規劃分區、經營你的城市"],
+["farm-tycoon","農場經營","🚜","遊戲","種田養雞的農場經營遊戲"],
+["web-piano","線上鋼琴","🎹","創作","鍵盤就能彈的線上鋼琴"],
+["beat-maker-pro","鼓機 Pro","🎛️","創作","編排節奏與音色的線上鼓機"],
+["guitar-master","吉他指板","🎸","學習","吉他指板音名與和弦練習"],
+["music-theory","樂理教室","🎼","學習","音階、和弦與節奏樂理入門"],
+["pixel-studio","像素畫工作室","👾","創作","繪製像素藝術並匯出圖片"],
+["vector-draw","向量繪圖","✏️","創作","瀏覽器裡的向量繪圖工具"],
+["comic-maker","漫畫分鏡","💬","創作","排版分鏡、加對話框做漫畫"],
+["novel-writer","小說寫作助手","✍️","創作","章節管理與字數統計的寫作工具"],
+["tw-history-timeline","台灣史年表","📜","學習","台灣歷史大事互動年表"],
+["geo-challenge","地理大挑戰","🌐","學習","台灣與世界地理知識挑戰"],
+["periodic-table-pro","元素週期表","🧪","學習","互動元素週期表與元素詳情"],
+["human-anatomy","人體解剖","🫀","學習","人體器官系統互動圖解"],
+["star-map","天文星圖","🔭","學習","星座與星空觀測指南"],
+["physics-lab","物理實驗室","⚛️","學習","力學、光學等互動物理實驗"],
+["code-classroom","程式小教室","💻","學習","邊玩邊學程式設計入門"],
+["typing-arena","打字擂台","⌨️","學習","中英文打字速度挑戰"],
+["mental-math","心算大師","🧮","學習","限時心算訓練與分級挑戰"],
+["idiom-dictionary","成語大全","📚","學習","成語釋義、出處與例句查詢"],
+["tw-income-tax","所得稅試算","🧾","生活","綜合所得稅快速試算"],
+["tw-labor-insurance","勞健保計算機","🏥","生活","勞保、健保、勞退費用計算"],
+["mortgage-pro","房貸試算","🏠","生活","房貸月付金與攤還表試算"],
+["car-cost-compare","買車成本比較","🚗","生活","油車與電車持有成本比較"],
+["moving-checklist","搬家清單","📦","生活","搬家前後待辦清單不漏項"],
+["wedding-planner","婚禮預算","💍","生活","婚禮預算分配與籌備清單"],
+["trip-planner-tw","旅遊行程規劃","🧳","美食旅遊","台灣旅遊行程編排助手"],
+["camping-checklist","露營清單","🏕️","美食旅遊","露營裝備與食材檢查清單"],
+["gym-program","健身課表","💪","生活","重訓課表安排與紀錄"],
+["sleep-cycle","睡眠週期","😴","生活","依睡眠週期計算最佳起床時間"],
+["fridge-recipes","冰箱清倉食譜","🧊","美食旅遊","用冰箱剩餘食材變出料理"],
+["tw-snacks","台灣小吃圖鑑","🍜","美食旅遊","台灣經典小吃圖鑑與由來"],
+["coffee-brew","咖啡沖煮","☕","美食旅遊","手沖咖啡比例與計時指南"],
+["cocktail-recipes","調酒大全","🍸","美食旅遊","經典調酒配方與基酒介紹"],
+["whisky-journal","威士忌品飲筆記","🥃","美食旅遊","記錄品飲香氣與評分的筆記本"],
+["fortune-telling","紫微斗數","🔮","趣味","紫微斗數命盤排盤與解讀"],
+["name-fortune","姓名學","🔤","趣味","姓名筆畫與五格剖象分析"],
+["dream-dictionary","夢境解析","🌙","趣味","夢境象徵查詢與解析"],
+["pet-voice","寵物心聲","🐾","趣味","翻譯寵物叫聲的趣味工具"],
+["time-capsule","時光膠囊","⏳","趣味","寫給未來自己的信"],
+["world-globe-clock","世界時鐘地球儀","🌎","工具","旋轉地球儀看全球時間"],
+["twd-history","台幣匯率博物館","🏦","台灣資料","新台幣匯率歷史走勢博物館"],
+["tw-population","人口金字塔","👥","台灣資料","1980–2040 台灣人口金字塔"],
+["tw-earthquake-history","地震歷史博物館","🏛️","台灣資料","百年強震紀錄與防震指南"]
+];
+var EXISTING=26;
+var SITES=RAW.map(function(r,i){return{repo:r[0],title:r[1],emoji:r[2],cat:r[3],desc:r[4],
+  isNew:i>=EXISTING,url:"https://kavalan-whisky.github.io/"+r[0]+"/"}});
+var CATEGORIES=[];SITES.forEach(function(s){if(CATEGORIES.indexOf(s.cat)<0)CATEGORIES.push(s.cat)});
+
+var FAV_KEY="kavalan-portal-favs";
+function loadFavs(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||"[]")}catch(e){return[]}}
+function saveFavs(f){try{localStorage.setItem(FAV_KEY,JSON.stringify(f))}catch(e){}}
+var favs=loadFavs();
+function isFav(repo){return favs.indexOf(repo)>=0}
+function toggleFav(repo){var i=favs.indexOf(repo);
+  if(i>=0)favs.splice(i,1);else favs.push(repo);
+  saveFavs(favs);render();return isFav(repo);}
+function filterSites(q,cat,favOnly){
+  q=(q||"").trim().toLowerCase();
+  return SITES.filter(function(s){
+    if(cat&&cat!=="全部"&&s.cat!==cat)return false;
+    if(favOnly&&!isFav(s.repo))return false;
+    if(q&&(s.title+" "+s.repo+" "+s.desc+" "+s.cat).toLowerCase().indexOf(q)<0)return false;
+    return true;});
+}
+function randomPick(rand){var r=typeof rand==="number"?rand:Math.random();
+  return SITES[Math.min(SITES.length-1,Math.floor(r*SITES.length))];}
+
+var curCat="全部",favOnly=false;
+var grid=document.getElementById("grid"),searchEl=document.getElementById("search");
+function renderChips(){
+  var el=document.getElementById("chips");el.innerHTML="";
+  ["全部"].concat(CATEGORIES).forEach(function(c){
+    var b=document.createElement("button");b.type="button";
+    b.className="chip"+(!favOnly&&curCat===c?" on":"");b.textContent=c;b.dataset.cat=c;
+    b.addEventListener("click",function(){curCat=c;favOnly=false;render()});
+    el.appendChild(b);});
+  var f=document.createElement("button");f.type="button";
+  f.className="chip"+(favOnly?" on":"");f.textContent="⭐ 只看收藏";f.id="favChip";
+  f.addEventListener("click",function(){favOnly=!favOnly;render()});
+  el.appendChild(f);
+}
+function render(){
+  renderChips();
+  var list=filterSites(searchEl.value,curCat,favOnly);
+  document.getElementById("stTotal").textContent=SITES.length;
+  document.getElementById("stCats").textContent=CATEGORIES.length;
+  document.getElementById("stNew").textContent=SITES.filter(function(s){return s.isNew}).length;
+  document.getElementById("stFav").textContent=favs.length;
+  document.getElementById("resultCount").textContent=
+    "顯示 "+list.length+" / "+SITES.length+" 個網站"+(favOnly?"（只看收藏）":curCat!=="全部"?"（分類："+curCat+"）":"");
+  grid.innerHTML="";
+  list.forEach(function(s){
+    var card=document.createElement("article");card.className="site";card.dataset.repo=s.repo;
+    var star=document.createElement("button");star.type="button";
+    star.className="star"+(isFav(s.repo)?" on":"");star.textContent=isFav(s.repo)?"★":"☆";
+    star.title=isFav(s.repo)?"取消收藏":"加入收藏";star.setAttribute("aria-label",star.title+" "+s.title);
+    star.addEventListener("click",function(){toggleFav(s.repo)});
+    var a=document.createElement("a");a.className="main";a.href=s.url;
+    a.target="_blank";a.rel="noopener";
+    a.innerHTML='<div class="emoji">'+s.emoji+"</div><h3>"+s.title+"</h3>"+
+      '<div class="repo">'+s.repo+"</div><p class='desc'>"+s.desc+"</p>"+
+      '<span class="catTag">'+s.cat+"</span>"+
+      (s.isNew?'<span class="newBadge">🆕 新上線</span>':"");
+    card.appendChild(star);card.appendChild(a);grid.appendChild(card);});
+  document.getElementById("empty").hidden=list.length>0;
+  return list;
+}
+searchEl.addEventListener("input",render);
+document.getElementById("randomBtn").addEventListener("click",function(){
+  var s=randomPick();
+  try{window.open(s.url,"_blank","noopener")}catch(e){}
+});
+render();
+window.__app={SITES:SITES,CATEGORIES:CATEGORIES,filterSites:filterSites,toggleFav:toggleFav,
+  isFav:isFav,getFavs:function(){return favs.slice()},randomPick:randomPick,render:render,
+  getState:function(){return{cat:curCat,favOnly:favOnly}}};
+</script>
+</body>
+</html>
